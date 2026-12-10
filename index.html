@@ -2,185 +2,267 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amna's Portfolio</title>
+    <title>Amna Gul · Data Scientist</title>
+    <meta name="description" content="Portfolio of Amna Gul, a data scientist working in causal inference, geospatial analytics, machine learning and LLM applications." />
+    <meta name="author" content="Amna Gul" />
+    <link rel="canonical" href="https://guluna.github.io/my-portfolio-website/" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Link previews (LinkedIn, Slack, X, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Amna Gul · Data Scientist" />
+    <meta property="og:description" content="Portfolio of Amna Gul, a data scientist working in causal inference, geospatial analytics, machine learning and LLM applications." />
+    <meta property="og:url" content="https://guluna.github.io/my-portfolio-website/" />
+    <meta property="og:image" content="https://guluna.github.io/my-portfolio-website/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav id="desktop-nav">
+    <nav id="desktop-nav" aria-label="Main">
       <div class="logo"><a href="index.html">Amna Gul</a></div>
       <div>
         <ul class="nav-links">
           <li class="dropdown">
-            <a href="#projects" class="dropbtn">Portfolio</a>
+            <a href="projects.html" class="dropbtn">Portfolio</a>
             <div class="dropdown-content">
-              <a href="projects.html" target="_blank">Projects</a>
-              <a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank">Tableau</a>
-              <a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank">Research Publication</a>
-              <a href="https://github.com/Guluna/" target="_blank">Github</a>
+              <a href="projects.html">Projects</a>
+              <a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" rel="noopener">Tableau</a>
+              <a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" rel="noopener">Research Publication</a>
+              <a href="https://github.com/Guluna/" target="_blank" rel="noopener">GitHub</a>
             </div>
           </li>
 
           <li class="dropdown">
-            <a href="#writings" class="dropbtn">Writings</a>
+            <a href="index.html#writings" class="dropbtn">Writings</a>
             <div class="dropdown-content">
-              <a href="https://guluna.github.io/TechInterviewPrep/" target="_blank">Technical Interview Prep</a>
-              <a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank">Core Data Science Topics</a>
-              <a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank">Geocoding Article</a>
-              
+              <a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" rel="noopener">Technical Interview Prep</a>
+              <a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" rel="noopener">Core Data Science Topics</a>
+              <a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" rel="noopener">Geocoding Article</a>
             </div>
           </li>
-          
-          <li><a href="contact.html">Contact</a></li>
+
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </div>
     </nav>
-
 
     <!-- hamburger-nav is for view on mobile devices -->
-     <!-- 
-    <nav id="hamburger-nav">
-      <div class="logo">Amna Gul</div>
+    <nav id="hamburger-nav" aria-label="Main (mobile)">
+      <div class="logo"><a href="index.html">Amna Gul</a></div>
       <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
+        <button class="hamburger-icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
           <span></span>
           <span></span>
           <span></span>
-        </div>
-        <div class="menu-links">
-          
-          <li><a href="index.html#projects" onclick="toggleMenu()">Portfolio</a></li>
-          <li><a href="index.html#writings" onclick="toggleMenu()">Writings</a></li>
-          <li><a href="contact.html" onclick="toggleMenu()">Contact</a></li>
-        </div>
+        </button>
+
+        <ul class="menu-links" id="mobile-menu">
+          <li class="mobile-dropdown">
+            <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="portfolio-submenu" onclick="toggleSubMenu('portfolio-submenu', this)">
+              Portfolio <span class="arrow-down" aria-hidden="true">▼</span>
+            </button>
+            <ul id="portfolio-submenu" class="sub-menu">
+              <li><a href="projects.html" onclick="toggleMenu()">Projects</a></li>
+              <li><a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" rel="noopener" onclick="toggleMenu()">Tableau</a></li>
+              <li><a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" rel="noopener" onclick="toggleMenu()">Research Publication</a></li>
+              <li><a href="https://github.com/Guluna/" target="_blank" rel="noopener" onclick="toggleMenu()">GitHub</a></li>
+            </ul>
+          </li>
+
+          <li class="mobile-dropdown">
+            <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="writings-submenu" onclick="toggleSubMenu('writings-submenu', this)">
+              Writings <span class="arrow-down" aria-hidden="true">▼</span>
+            </button>
+            <ul id="writings-submenu" class="sub-menu">
+              <li><a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" rel="noopener" onclick="toggleMenu()">Interview Prep</a></li>
+              <li><a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" rel="noopener" onclick="toggleMenu()">Data Science</a></li>
+              <li><a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" rel="noopener" onclick="toggleMenu()">Geocoding</a></li>
+            </ul>
+          </li>
+
+          <li><a href="index.html#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
       </div>
     </nav>
-    -->
 
+    <main id="main">
+      <section id="profile">
+        <div class="section__pic-container">
+          <img src="./assets/profile.webp" alt="Illustration of Amna Gul working on a laptop with a cat" width="600" height="536" />
+        </div>
+        <div class="section__text">
+          <p class="section__text__p1">Hello, I'm</p>
+          <h1 class="title">Amna Gul</h1>
+          <p class="section__text__p2">Data Scientist</p>
+          <!-- DRAFT PITCH: edit to your own words. Aim for 2-3 lines: what you do, your strengths, what role you want. -->
+          <p class="pitch">
+            I turn messy data into decisions, with hands-on work in causal inference,
+            geospatial analytics, machine learning and LLM applications.
+          </p>
+          <div class="btn-container hero-btns">
+            <a class="btn btn-color-1" href="#featured">View my work</a>
+            <!-- Save your résumé as assets/resume.pdf before publishing, or this link will 404. -->
+            <a class="btn btn-color-2" href="./assets/resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          </div>
+          <div id="socials-container">
+            <a href="https://www.linkedin.com/in/agul-cs/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <img src="./assets/linkedin.png" alt="" class="icon" width="32" height="32" />
+            </a>
+            <a href="https://github.com/Guluna/" target="_blank" rel="noopener" aria-label="GitHub profile">
+              <img src="./assets/github.png" alt="" class="icon" width="32" height="32" />
+            </a>
+          </div>
+        </div>
+      </section>
 
-    <nav id="hamburger-nav">
-  <div class="logo">Amna Gul</div>
-  <div class="hamburger-menu">
-    <div class="hamburger-icon" onclick="toggleMenu()">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+      <section id="featured">
+        <p class="section__text__p1">Selected Work</p>
+        <h2 class="title">Featured Projects</h2>
 
-    <div class="menu-links">
-      
-      <li class="mobile-dropdown">
-        <span class="dropdown-btn" onclick="toggleSubMenu('portfolio-submenu')">
-            Portfolio <i class="arrow down">▼</i>
-        </span>
-        <ul id="portfolio-submenu" class="sub-menu">
-          <li><a href="projects.html" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" onclick="toggleMenu()">Tableau</a></li>
-          <li><a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" onclick="toggleMenu()">Research Pub</a></li>
-          <li><a href="https://github.com/Guluna/" target="_blank" onclick="toggleMenu()">Github</a></li>
+        <a class="publication-banner" href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" rel="noopener">
+          <span class="tag">Published research · Asian Development Bank</span>
+          <strong>Unlocking Maritime Insights with AIS Data</strong>
+          <span class="project-desc">Research publication on using AIS ship-tracking data to understand maritime trade and shipping activity.</span>
+          <span class="read-more">Read the paper →</span>
+        </a>
+
+        <div class="about-containers featured-grid">
+          <article class="details-container color-container">
+            <img src="./assets/paul_graham.webp" alt="Paul Graham digital twin mentor project" class="project-img" width="670" height="818" loading="lazy" />
+            <h3 class="project-title">Paul Graham Digital Twin Startup Mentor (RAG)</h3>
+            <p class="project-desc">A retrieval-augmented chatbot that answers founders' questions in the voice of Paul Graham, grounded in his essays.</p>
+            <ul class="tags"><li>LLMs</li><li>RAG</li><li>Python</li></ul>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Using-LLM-For-Business/tree/main/Paul%20Graham%20Mentor%20RAG" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/v/c/65f2eb2d280c3713/IQBcRTqb3o5uQ4_EGcFdQp0_Aa1pYGHjUOaUevPxNOUWjts?e=V8WABl" target="_blank" rel="noopener">Demo</a>
+            </div>
+          </article>
+
+          <article class="details-container color-container">
+            <img src="./assets/ArcGIS.webp" alt="ArcGIS map of bank branch site selection in Los Angeles" class="project-img" width="900" height="491" loading="lazy" />
+            <h3 class="project-title">Bank Branch Site Selection with ArcGIS</h3>
+            <p class="project-desc">Geospatial analysis to recommend new branch locations serving unbanked neighborhoods in Los Angeles.</p>
+            <ul class="tags"><li>ArcGIS</li><li>Geospatial</li></ul>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Bank%20Branch%20Site%20Selection%20Report_%20Bank%20of%20America%2C%20Unbanked%20LA%20Zone%20Report.pdf" target="_blank" rel="noopener">Report</a>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Site%20Selection.pdf" target="_blank" rel="noopener">Slides</a>
+            </div>
+          </article>
+
+          <article class="details-container color-container">
+            <img src="./assets/IBM_telco.webp" alt="Customer churn causal analysis project" class="project-img" width="900" height="1033" loading="lazy" />
+            <h3 class="project-title">Customer Churn (Causal Analysis)</h3>
+            <p class="project-desc">Causal inference on telecom customer data to separate what actually drives churn from what is merely correlated with it.</p>
+            <ul class="tags"><li>Causal inference</li><li>Python</li></ul>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Causal-Inference-Customer-Churn" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQBfqg-1iJKOSI1-6AgmEYPJAaPmkzzCC15hauL0fiLOHl0?e=eHbIeq" target="_blank" rel="noopener">Slides</a>
+            </div>
+          </article>
+
+          <article class="details-container color-container">
+            <img src="./assets/CXR_abnormality_detection.webp" alt="Chest X-ray with detected abnormalities highlighted" class="project-img" width="900" height="675" loading="lazy" />
+            <h3 class="project-title">Abnormality Detection in Chest X-Rays</h3>
+            <p class="project-desc">Deep learning models that detect and localize abnormalities in chest X-ray images.</p>
+            <ul class="tags"><li>Deep learning</li><li>Computer vision</li></ul>
+            <div class="btn-container">
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Abnormality-Detection-in-Chest-X-rays/" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-color-2 project-btn" href="https://sheldonsebastian.github.io/vbd_cxr/" target="_blank" rel="noopener">Report</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="btn-container">
+          <a class="btn btn-color-1 wide-btn" href="projects.html">See all projects</a>
+        </div>
+      </section>
+
+      <section id="skills">
+        <p class="section__text__p1">What I Work With</p>
+        <h2 class="title">Skills</h2>
+        <!-- DRAFT: inferred from your projects. Add or remove to match your résumé. -->
+        <div class="skills-grid">
+          <div class="details-container skill-group">
+            <h3>Methods</h3>
+            <ul class="tags"><li>Machine learning</li><li>Causal inference</li><li>Regression &amp; classification</li><li>Deep learning</li><li>NLP</li><li>LLMs &amp; RAG</li></ul>
+          </div>
+          <div class="details-container skill-group">
+            <h3>Tools</h3>
+            <ul class="tags"><li>Python</li><li>R</li><li>MongoDB</li><li>Tableau</li><li>ArcGIS</li><li>Jupyter</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE: uncomment and fill in. Copy the article block once per role.
+      <section id="experience">
+        <p class="section__text__p1">Where I've Worked</p>
+        <h2 class="title">Experience</h2>
+        <div class="timeline">
+          <article class="details-container timeline-item">
+            <h3>Job Title · Company</h3>
+            <p class="timeline-date">Month YYYY – Month YYYY</p>
+            <ul>
+              <li>One result you delivered, with a number if possible.</li>
+              <li>Another result.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      -->
+
+      <section id="writings">
+        <p class="section__text__p1">Sharing What I Learn</p>
+        <h2 class="title">Writing &amp; Talks</h2>
+        <ul class="writing-list">
+          <li>
+            <a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" rel="noopener">Geocoding for Beginners: From Google's Wallet Burner to OpenStreetMap's Free Spirit</a>
+            <span class="tag">Article · Medium</span>
+          </li>
+          <li>
+            <a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" rel="noopener">Technical Interview Prep</a>
+            <span class="tag">Guide</span>
+          </li>
+          <li>
+            <a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" rel="noopener">Core Data Science Topics</a>
+            <span class="tag">Jupyter Book</span>
+          </li>
+          <li>
+            <a href="https://1drv.ms/b/c/65f2eb2d280c3713/IQBWH0rocAr0T5dNsRBq8qIZAQYZf-qrxntL-50zvcQ2aLk?e=yIpNUq" target="_blank" rel="noopener">Understanding the Rapid Rise of DeepSeek AI and Its Implications</a>
+            <span class="tag">Talk · Slides</span>
+          </li>
+          <li>
+            <a href="https://1drv.ms/b/c/65f2eb2d280c3713/IQABw6c7yKBWRZ_vDJWaxhP-AUdpN3sjAJ_p9c2tpvVvHg0?e=x8Uqha" target="_blank" rel="noopener">Key Strategies for Maximizing Growth and Success During an Internship</a>
+            <span class="tag">Talk · Slides</span>
+          </li>
         </ul>
-      </li>
+      </section>
 
-      <li class="mobile-dropdown">
-        <span class="dropdown-btn" onclick="toggleSubMenu('writings-submenu')">
-            Writings <i class="arrow down">▼</i>
-        </span>
-        <ul id="writings-submenu" class="sub-menu">
-          <li><a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" onclick="toggleMenu()">Interview Prep</a></li>
-          <li><a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" onclick="toggleMenu()">Data Science</a></li>
-          <li><a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" onclick="toggleMenu()">Geocoding</a></li>
-        </ul>
-      </li>
-
-      <li><a href="contact.html" onclick="toggleMenu()">Contact</a></li>
-      
-    </div>
-  </div>
-</nav>
-
-    <section id="profile">
-      <div class="section__pic-container">
-        <!-- 4. -->
-        <img src="./assets/profilepic2.png" alt="AG profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <!-- 5., 6., 7. -->
-        <h1 class="title">Amna Gul</h1>
-        <p class="section__text__p2">Data Scientist</p>
-        <p>
-            Coding is the closest thing we have to magic in the real world. As a Data Scientist, 
-            the feeling of typing some words into a laptop, then seeing a machine learning model spring to 
-            life and reveal hidden truths in data, feels, well magical to me. The immense power that comes 
-            with learning and understanding computers is what made me fall in love with this field and 
-            this passion of mine is only growing stronger with each passing day!
-        </p>
-        <!-- <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/resume-example.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div> -->
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://linkedin.com/in/agul-cs/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/Guluna/'"
-          />
+      <section id="contact">
+        <p class="section__text__p1">Let's Get in Touch</p>
+        <h2 class="title">Contact Me</h2>
+        <div class="contact-info-upper-container">
+          <div class="contact-info-container">
+            <img src="./assets/email.png" alt="" class="icon contact-icon email-icon" width="40" height="40" />
+            <p><a href="mailto:agul@marshall.usc.edu">agul@marshall.usc.edu</a></p>
+          </div>
+          <div class="contact-info-container">
+            <img src="./assets/linkedin.png" alt="" class="icon contact-icon" width="32" height="32" />
+            <p><a href="https://www.linkedin.com/in/agul-cs/" target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-
-    <section id="contact">
-      <p class="section__text__p1">Let's Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:agul@marshall.usc.edu">agul@marshall.usc.edu</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/agul-cs/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
     <footer>
-      <!-- <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav> -->
-      <p>Copyright &#169; 2024 Amna Gul. All Rights Reserved.</p>
+      <p>Copyright &#169; <span id="year">2026</span> Amna Gul. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
   </body>

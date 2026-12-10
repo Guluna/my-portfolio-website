@@ -2,509 +2,264 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amna's Portfolio</title>
+    <title>Projects · Amna Gul</title>
+    <meta name="description" content="Data science projects by Amna Gul: LLM and RAG apps, causal inference, geospatial analysis, deep learning, NLP and more." />
+    <meta name="author" content="Amna Gul" />
+    <link rel="canonical" href="https://guluna.github.io/my-portfolio-website/projects.html" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Link previews (LinkedIn, Slack, X, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Projects · Amna Gul" />
+    <meta property="og:description" content="Data science projects by Amna Gul: LLM and RAG apps, causal inference, geospatial analysis, deep learning, NLP and more." />
+    <meta property="og:url" content="https://guluna.github.io/my-portfolio-website/projects.html" />
+    <meta property="og:image" content="https://guluna.github.io/my-portfolio-website/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
-    
-   
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav id="desktop-nav">
+    <nav id="desktop-nav" aria-label="Main">
       <div class="logo"><a href="index.html">Amna Gul</a></div>
       <div>
         <ul class="nav-links">
           <li class="dropdown">
-            <a href="#projects" class="dropbtn">Portfolio</a>
+            <a href="projects.html" class="dropbtn">Portfolio</a>
             <div class="dropdown-content">
               <a href="projects.html">Projects</a>
-              <a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank">Tableau</a>
-              <a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank">Research Publication</a>
-              <a href="https://github.com/Guluna/" target="_blank">Github</a>
-            </div>
-          </li>
-          
-          <li class="dropdown">
-            <a href="#writings" class="dropbtn">Writings</a>
-            <div class="dropdown-content">
-              <a href="https://guluna.github.io/TechInterviewPrep/" target="_blank">Technical Interview Prep</a>
-              <a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank">Core Data Science Topics</a>
-              <a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank">Geocoding Article</a>
+              <a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" rel="noopener">Tableau</a>
+              <a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" rel="noopener">Research Publication</a>
+              <a href="https://github.com/Guluna/" target="_blank" rel="noopener">GitHub</a>
             </div>
           </li>
 
-          <li><a href="contact.html">Contact</a></li>
+          <li class="dropdown">
+            <a href="index.html#writings" class="dropbtn">Writings</a>
+            <div class="dropdown-content">
+              <a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" rel="noopener">Technical Interview Prep</a>
+              <a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" rel="noopener">Core Data Science Topics</a>
+              <a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" rel="noopener">Geocoding Article</a>
+            </div>
+          </li>
+
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </div>
     </nav>
 
-    <nav id="hamburger-nav">
-      <div class="logo">Amna Gul</div>
+    <!-- hamburger-nav is for view on mobile devices -->
+    <nav id="hamburger-nav" aria-label="Main (mobile)">
+      <div class="logo"><a href="index.html">Amna Gul</a></div>
       <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
+        <button class="hamburger-icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
-        <div class="menu-links">
+        <ul class="menu-links" id="mobile-menu">
           <li class="mobile-dropdown">
-            <span class="dropdown-btn" onclick="toggleSubMenu('portfolio-submenu')">
-                Portfolio <i class="arrow down">▼</i>
-            </span>
+            <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="portfolio-submenu" onclick="toggleSubMenu('portfolio-submenu', this)">
+              Portfolio <span class="arrow-down" aria-hidden="true">▼</span>
+            </button>
             <ul id="portfolio-submenu" class="sub-menu">
               <li><a href="projects.html" onclick="toggleMenu()">Projects</a></li>
-              <li><a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" onclick="toggleMenu()">Tableau</a></li>
-              <li><a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" onclick="toggleMenu()">Research Pub</a></li>
-              <li><a href="https://github.com/Guluna/" target="_blank" onclick="toggleMenu()">Github</a></li>
+              <li><a href="https://public.tableau.com/app/profile/amna1236/vizzes" target="_blank" rel="noopener" onclick="toggleMenu()">Tableau</a></li>
+              <li><a href="https://www.adb.org/sites/default/files/publication/919676/unlocking-maritime-insights-ais-data.pdf" target="_blank" rel="noopener" onclick="toggleMenu()">Research Publication</a></li>
+              <li><a href="https://github.com/Guluna/" target="_blank" rel="noopener" onclick="toggleMenu()">GitHub</a></li>
             </ul>
           </li>
 
           <li class="mobile-dropdown">
-            <span class="dropdown-btn" onclick="toggleSubMenu('writings-submenu')">
-                Writings <i class="arrow down">▼</i>
-            </span>
+            <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="writings-submenu" onclick="toggleSubMenu('writings-submenu', this)">
+              Writings <span class="arrow-down" aria-hidden="true">▼</span>
+            </button>
             <ul id="writings-submenu" class="sub-menu">
-              <li><a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" onclick="toggleMenu()">Interview Prep</a></li>
-              <li><a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" onclick="toggleMenu()">Data Science</a></li>
-              <li><a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" onclick="toggleMenu()">Geocoding</a></li>
+              <li><a href="https://guluna.github.io/TechInterviewPrep/" target="_blank" rel="noopener" onclick="toggleMenu()">Interview Prep</a></li>
+              <li><a href="https://guluna.github.io/data-science-jupyterbook/" target="_blank" rel="noopener" onclick="toggleMenu()">Data Science</a></li>
+              <li><a href="https://medium.com/@gul357/geocoding-for-beginners-from-googles-wallet-burner-to-openstreetmap-s-free-spirit-9bb97a81911b" target="_blank" rel="noopener" onclick="toggleMenu()">Geocoding</a></li>
             </ul>
           </li>
 
-          <li><a href="contact.html" onclick="toggleMenu()">Contact</a></li>
-        </div>
+          <li><a href="index.html#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
       </div>
     </nav>
 
-    <section id="projects">
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
+    <main id="main">
+      <section id="projects">
+        <h1 class="title">Projects</h1>
+        <div class="experience-details-container">
+          <div class="about-containers">
 
-<!-- start here ***************************  -->  
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/paul_graham.png"
-                alt="airbnb"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/paul_graham.webp" alt="Building a Paul Graham Digital Twin Startup Mentor with RAG project" class="project-img" width="670" height="818" loading="lazy" />
             <h2 class="experience-sub-title project-title">Building a Paul Graham Digital Twin Startup Mentor with RAG</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/Using-LLM-For-Business/tree/main/Paul%20Graham%20Mentor%20RAG'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQAeaay36QP-QpiUC1D-6jZzAVw4cIy1mIgxq508yPfdGHc?e=3QDkoa'"
-              >
-                Slides
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/v/c/65f2eb2d280c3713/IQBcRTqb3o5uQ4_EGcFdQp0_Aa1pYGHjUOaUevPxNOUWjts?e=V8WABl'"
-              >
-                Demo Video
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Using-LLM-For-Business/tree/main/Paul%20Graham%20Mentor%20RAG" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQAeaay36QP-QpiUC1D-6jZzAVw4cIy1mIgxq508yPfdGHc?e=3QDkoa" target="_blank" rel="noopener">Slides</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/v/c/65f2eb2d280c3713/IQBcRTqb3o5uQ4_EGcFdQp0_Aa1pYGHjUOaUevPxNOUWjts?e=V8WABl" target="_blank" rel="noopener">Demo Video</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/ArcGIS.png"
-                alt="airbnb"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/ArcGIS.webp" alt="Using ArcGIS and GeoSpatial Analysis for Strategic Bank Branch Site Selection project" class="project-img" width="900" height="491" loading="lazy" />
             <h2 class="experience-sub-title project-title">Using ArcGIS and GeoSpatial Analysis for Strategic Bank Branch Site Selection</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Bank%20Branch%20Site%20Selection%20Report_%20Bank%20of%20America%2C%20Unbanked%20LA%20Zone%20Report.pdf'"
-              >
-                Report
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Site%20Selection.pdf'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Bank%20Branch%20Site%20Selection%20Report_%20Bank%20of%20America%2C%20Unbanked%20LA%20Zone%20Report.pdf" target="_blank" rel="noopener">Report</a>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/ArcGIS-for-Geospatial-Analysis/blob/main/Strategic%20Site%20Selection.pdf" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-          
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/IBM_telco.png"
-                alt="ibm telco"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/IBM_telco.webp" alt="Customer Churn (Causal Analysis) project" class="project-img" width="900" height="1033" loading="lazy" />
             <h2 class="experience-sub-title project-title">Customer Churn (Causal Analysis)</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/Causal-Inference-Customer-Churn'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQBfqg-1iJKOSI1-6AgmEYPJAaPmkzzCC15hauL0fiLOHl0?e=eHbIeq'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Causal-Inference-Customer-Churn" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQBfqg-1iJKOSI1-6AgmEYPJAaPmkzzCC15hauL0fiLOHl0?e=eHbIeq" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/ecommerce.png"
-                alt="airbnb"
-                class="project-img large-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/ecommerce.webp" alt="Decoding Sales Drivers In E-Commerce (Causal Analysis) project" class="project-img large-img" width="900" height="448" loading="lazy" />
             <h2 class="experience-sub-title project-title">Decoding Sales Drivers In E-Commerce (Causal Analysis)</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/Causal-Inference-E-Commerce-Data/blob/main/Final%20Report.pdf'"
-              >
-                Report
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQCoi_2M2TgcRrSU1iP_03EwATvmpi8KEBhmT2BIWuUofTY?e=BfiVA3'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Causal-Inference-E-Commerce-Data/blob/main/Final%20Report.pdf" target="_blank" rel="noopener">Report</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQCoi_2M2TgcRrSU1iP_03EwATvmpi8KEBhmT2BIWuUofTY?e=BfiVA3" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/reelgood.png"
-                alt="airbnb"
-                class="project-img large-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/reelgood.webp" alt="Understanding the Streaming Ecosystems via ReelGood Data Insights project" class="project-img large-img" width="900" height="509" loading="lazy" />
             <h2 class="experience-sub-title project-title">Understanding the Streaming Ecosystems via ReelGood Data Insights</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/DSO-574/blob/main/ReelGood/ReelGood_EDA.ipynb'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQBWrd-sGeELQ5GTbf4jKlkNAY2_htyuR4YXMVyZelvT6vE?e=pDkq7B'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/DSO-574/blob/main/ReelGood/ReelGood_EDA.ipynb" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQBWrd-sGeELQ5GTbf4jKlkNAY2_htyuR4YXMVyZelvT6vE?e=pDkq7B" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/NBA.png"
-                alt="airbnb"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/NBA.webp" alt="How does the play of a star basketball player change depending on the teammates they are playing with? project" class="project-img" width="900" height="505" loading="lazy" />
             <h2 class="experience-sub-title project-title">How does the play of a star basketball player change depending on the teammates they are playing with?</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQDwNE1SQSt-S41GmSWg5k2zAafD1D7nYy4iBKsx5DFXHak?e=6yWuS3'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQDwNE1SQSt-S41GmSWg5k2zAafD1D7nYy4iBKsx5DFXHak?e=6yWuS3" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/airbnb.png"
-                alt="airbnb"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/airbnb.webp" alt="Pre And Post Covid AirBnB Trends in the LA Market project" class="project-img" width="900" height="600" loading="lazy" />
             <h2 class="experience-sub-title project-title">Pre And Post Covid AirBnB Trends in the LA Market</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/DSO-574/blob/main/AirBnB/What%20is%20important%20for%20a%20successful%20listing%20Post%20COVID%3F.ipynb'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQAr2VTUE-pFQY-t3v0acvMvAciwuUcCGAMeMhSZfep5z6I?e=WCBOg5'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/DSO-574/blob/main/AirBnB/What%20is%20important%20for%20a%20successful%20listing%20Post%20COVID%3F.ipynb" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQAr2VTUE-pFQY-t3v0acvMvAciwuUcCGAMeMhSZfep5z6I?e=WCBOg5" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/NoSQL_Indexing.png"
-                alt="NoSQL Indexing"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/NoSQL_Indexing.webp" alt="Accelerating Content Discovery Using Advanced NoSQL Indexing Techniques in MongoDB project" class="project-img" width="350" height="175" loading="lazy" />
             <h2 class="experience-sub-title project-title">Accelerating Content Discovery Using Advanced NoSQL Indexing Techniques in MongoDB</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQBfqBWG5FwwTpke2OwfAE0pAYvGLiwGTYx2IAfNyvx1jfU?e=gqLcEI'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQBfqBWG5FwwTpke2OwfAE0pAYvGLiwGTYx2IAfNyvx1jfU?e=gqLcEI" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Insurance_Loss_Analytics.png"
-                alt="Insurance_Loss_Analytics"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/Insurance_Loss_Analytics.webp" alt="Insurance Risk Modeling Using Regression and Classification Techniques project" class="project-img" width="900" height="532" loading="lazy" />
             <h2 class="experience-sub-title project-title">Insurance Risk Modeling Using Regression and Classification Techniques</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/Insurance-Risk-Modeling-Using-Regression-and-Classification-Techniques'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQCzCUm8PEInQqTF1BjAoqhqAQ-DNPb2a36wkCrd0ftDvVY?e=0naagg'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Insurance-Risk-Modeling-Using-Regression-and-Classification-Techniques" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQCzCUm8PEInQqTF1BjAoqhqAQ-DNPb2a36wkCrd0ftDvVY?e=0naagg" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/PGA_Tour.png"
-                alt="PGA_Tour"
-                class="project-img large-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/PGA_Tour.webp" alt="Driving Distance vs. Golf Performance Regression Analysis project" class="project-img large-img" width="722" height="330" loading="lazy" />
             <h2 class="experience-sub-title project-title">Driving Distance vs. Golf Performance Regression Analysis</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/PGA-Tour-Stats-Regression-Analysis'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQAO0WBYwsniRZ5LVhdiTWqgAabz_q7SPg6X9ujsWnFG-Q0?e=LOU4qI'"
-              >
-                Slides
-              </button>
-              
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/PGA-Tour-Stats-Regression-Analysis" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/IQAO0WBYwsniRZ5LVhdiTWqgAabz_q7SPg6X9ujsWnFG-Q0?e=LOU4qI" target="_blank" rel="noopener">Slides</a>
             </div>
-          </div>
+          </article>
 
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Deepseek.png"
-                alt="Deepseek AI"
-                class="project-img large-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Understanding the Rapid Rise of DeepSeek AI and Its Implications</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQBWH0rocAr0T5dNsRBq8qIZAQYZf-qrxntL-50zvcQ2aLk?e=yIpNUq'"
-              >
-                Slides
-              </button>
-              
-            </div>
-          </div>
-
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/success_during_internship.png"
-                alt="Success Strategies"
-                class="project-img large-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Key Strategies for Maximizing Growth and Success During an Internship</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/IQABw6c7yKBWRZ_vDJWaxhP-AUdpN3sjAJ_p9c2tpvVvHg0?e=x8Uqha'"
-              >
-                Slides
-              </button>
-              
-            </div>
-          </div>
-
-
-
-
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/CXR_abnormality_detection.png"
-                alt="CXR_abnormality_detection"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/CXR_abnormality_detection.webp" alt="Using Deep Learning for Abnormality Detection in Chest X-Rays project" class="project-img" width="900" height="675" loading="lazy" />
             <h2 class="experience-sub-title project-title">Using Deep Learning for Abnormality Detection in Chest X-Rays</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/Abnormality-Detection-in-Chest-X-rays/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://sheldonsebastian.github.io/vbd_cxr/'"
-              >
-                Project Report
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/Abnormality-Detection-in-Chest-X-rays/" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://sheldonsebastian.github.io/vbd_cxr/" target="_blank" rel="noopener">Project Report</a>
             </div>
-          </div>
+          </article>
 
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/nyc_yellow_taxi.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/nyc_yellow_taxi.webp" alt="Predicting Tip-Fare ratio for NYC Yellow Cabs Using Traditional ML Models project" class="project-img" width="600" height="315" loading="lazy" />
             <h2 class="experience-sub-title project-title">Predicting Tip-Fare ratio for NYC Yellow Cabs Using Traditional ML Models</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Tann10/Taxi-Analysis/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://rpubs.com/Guluna/Taxi_analysis_Models/'"
-              >
-               Project Report
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Tann10/Taxi-Analysis/" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://rpubs.com/Guluna/Taxi_analysis_Models/" target="_blank" rel="noopener">Project Report</a>
             </div>
-          </div>
+          </article>
 
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/speaker_identification.webp" alt="Speaker Identification Through Text Analytics project" class="project-img" width="900" height="506" loading="lazy" />
             <h2 class="experience-sub-title project-title">Speaker Identification Through Text Analytics</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/NLP-Speaker-Identification/tree/master/'" 
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://1drv.ms/b/c/65f2eb2d280c3713/EbHq4PC46GtFgW3Jtt-Q47QBo-ewRubY2o3FjHe6SvADsA?e=m5aOzL/'"
-              >
-              Project Report
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/NLP-Speaker-Identification/tree/master/" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://1drv.ms/b/c/65f2eb2d280c3713/EbHq4PC46GtFgW3Jtt-Q47QBo-ewRubY2o3FjHe6SvADsA?e=m5aOzL/" target="_blank" rel="noopener">Project Report</a>
             </div>
-          </div>
+          </article>
 
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-4.png"
-                alt="Project 4"
-                class="project-img"
-              />
-            </div>
+          <article class="details-container color-container">
+            <img src="./assets/choropleth_map.webp" alt="Interactive Choropleth Map in R (Leaflet Package) project" class="project-img" width="900" height="495" loading="lazy" />
             <h2 class="experience-sub-title project-title">Interactive Choropleth Map in R (Leaflet Package)</h2>
+            <!-- One line: the problem and the result. Empty = hidden. -->
+            <p class="project-desc"></p>
             <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Guluna/choropleth-map-in-R/'" 
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://guluna.github.io/choropleth-map-in-R/'"
-              >
-              Live Demo
-              </button>
+              <a class="btn btn-color-2 project-btn" href="https://github.com/Guluna/choropleth-map-in-R/" target="_blank" rel="noopener">Github</a>
+              <a class="btn btn-color-2 project-btn" href="https://guluna.github.io/choropleth-map-in-R/" target="_blank" rel="noopener">Live Demo</a>
             </div>
+          </article>
+
           </div>
-
         </div>
-      </div>
-
-
-    </section>
+        <p class="more-note">Looking for talks and articles? See <a href="index.html#writings">Writing &amp; Talks</a>.</p>
+      </section>
+    </main>
 
     <footer>
-      <p>Copyright &#169; 2024 Amna Gul. All Rights Reserved.</p>
+      <p>Copyright &#169; <span id="year">2026</span> Amna Gul. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
   </body>

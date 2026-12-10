@@ -1,28 +1,21 @@
-/*function toggleMenu() {
-  const menu = document.querySelector(".menu-links");
-  const icon = document.querySelector(".hamburger-icon");
-  menu.classList.toggle("open");
-  icon.classList.toggle("open");
-}
-  */
-
-
 function toggleMenu() {
   const menu = document.querySelector(".menu-links");
   const icon = document.querySelector(".hamburger-icon");
-  menu.classList.toggle("open");
-  icon.classList.toggle("open");
+  const isOpen = menu.classList.toggle("open");
+  icon.classList.toggle("open", isOpen);
+  icon.setAttribute("aria-expanded", String(isOpen));
+  icon.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 }
 
-function toggleSubMenu(subMenuId) {
-  // 1. Find the specific sub-menu (e.g., the Portfolio list)
+function toggleSubMenu(subMenuId, button) {
   const subMenu = document.getElementById(subMenuId);
-  
-  // 2. Toggle the visibility class
-  subMenu.classList.toggle("open-submenu");
-
-  // 3. OPTIONAL: Make the main menu grow to fit the new content
-  // This fixes the issue where content gets cut off at the bottom
-  const mainMenu = document.querySelector(".menu-links");
-  mainMenu.style.maxHeight = "1000px"; 
+  const isOpen = subMenu.classList.toggle("open-submenu");
+  if (button) button.setAttribute("aria-expanded", String(isOpen));
+  // The open menu is capped at 100vh and scrolls (see mediaqueries.css),
+  // so no inline max-height is needed here. (An inline value used to stop
+  // the menu from closing again.)
 }
+
+// Keep the footer year current
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

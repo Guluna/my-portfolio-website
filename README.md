@@ -7,7 +7,7 @@ Welcome to the GitHub repository for my personal portfolio website! This project
 - **Home/Introduction**: My brief intro.
 - **Portfolio**: Key projects, Tableau Visualizations, Research Publication, Github.
 - **Blogs**: Technical content writings.
-- **Contact**: Links to my social profiles and a contact form.
+- **Contact**: Email and LinkedIn.
 
 ## Usage
 * Access the website at https://tinyurl.com/amnagul
@@ -15,5 +15,5 @@ Welcome to the GitHub repository for my personal portfolio website! This project
 
 
 Author: Amna Gul \
-Contact: [LinkedIn](https://www.linkedin.com/in/agul-cs/ "LinkedIn") | [Email](agul@marshall.usc.edu "Email")
+Contact: [LinkedIn](https://www.linkedin.com/in/agul-cs/ "LinkedIn") | [Email](mailto:agul@marshall.usc.edu "Email")
 

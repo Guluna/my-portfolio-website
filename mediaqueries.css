@@ -231,3 +231,32 @@
     display: flex; /* Use flex to align logo and icon properly */
   }
 }
+
+/* Hamburger icon is now a <button>: remove default button styling */
+.hamburger-icon {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.dropdown-btn {
+  background: none;
+  border: none;
+  width: 100%;
+  font-family: inherit;
+}
+.menu-links {
+  list-style: none;
+}
+
+@media screen and (max-width: 600px) {
+  .writing-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .publication-banner {
+    padding: 1.25rem;
+  }
+  .publication-banner strong {
+    font-size: 1.15rem;
+  }
+}
